@@ -1,0 +1,1913 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>고베 · 오사카 · 교토 5박 6일 커플 여행 플래너</title>
+
+  <!-- GitHub / Vercel 배포 시 카카오톡·SNS 공유 미리보기(Open Graph) 메타 태그 -->
+  <meta name="description" content="11.30 ~ 12.05 고베 · 오사카 · 교토 5박 6일 2인 커플 여행 일정, 바우처 월렛, 체크리스트, 예산 및 디저트·카페·맛집·쇼핑 구글맵 연동 플래너" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="간사이 5박 6일 커플 여행 플래너 (고베·오사카·교토)" />
+  <meta property="og:description" content="일자별 대중교통 동선, QR 바우처 월렛, 구글맵 바로가기, 체크리스트, 환율 자동 정산 예산 & 맛집·쇼핑 도감" />
+
+  <!-- 스마트폰 홈 화면에 추가(PWA 라이트) 지원 메타 태그 -->
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="간사이 여행" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Inter Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            roseaccent: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              500: '#f43f5e',
+              600: '#e11d48',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen pb-24 md:pb-12">
+
+  <!-- 상단 헤더 (Trip Hero Banner + Desktop Nav + Share Button) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- 로고 및 여행 타이틀 -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-rose-500 text-white flex items-center justify-center shadow-xs shrink-0">
+            <i data-lucide="plane" class="w-4 h-4"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight truncate">간사이 5박 6일 커플 여행</h1>
+            <p class="text-[11px] text-slate-500 truncate">11.30 – 12.05 · 고베 · 오사카 · 교토</p>
+          </div>
+        </div>
+
+        <!-- 데스크톱 8페이지 네비게이션 -->
+        <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-0.5" aria-label="메인 메뉴">
+          <button type="button" onclick="switchPage('itinerary')" id="desk-nav-itinerary" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i> 여행계획
+          </button>
+          <button type="button" onclick="switchPage('vouchers')" id="desk-nav-vouchers" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="qr-code" class="w-3.5 h-3.5"></i> 바우처
+          </button>
+          <button type="button" onclick="switchPage('checklist')" id="desk-nav-checklist" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="check-square" class="w-3.5 h-3.5"></i> 체크리스트
+          </button>
+          <button type="button" onclick="switchPage('budget')" id="desk-nav-budget" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="wallet" class="w-3.5 h-3.5"></i> 예산
+          </button>
+          <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+          <button type="button" onclick="switchPage('desserts')" id="desk-nav-desserts" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="cake-slice" class="w-3.5 h-3.5"></i> 디저트
+          </button>
+          <button type="button" onclick="switchPage('cafes')" id="desk-nav-cafes" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="coffee" class="w-3.5 h-3.5"></i> 카페
+          </button>
+          <button type="button" onclick="switchPage('gourmet')" id="desk-nav-gourmet" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 맛집
+          </button>
+          <button type="button" onclick="switchPage('shopping')" id="desk-nav-shopping" class="nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> 쇼핑
+          </button>
+        </nav>
+
+        <!-- 배포 URL 복사 버튼 (커플 링크 공유용) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="shareAppUrl()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-100 transition-colors" title="배포 주소 복사해서 공유하기">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>링크 공유</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: 여행계획 (ITINERARY)                                           -->
+    <!-- ===================================================================== -->
+    <section id="page-itinerary" class="space-y-5">
+      <!-- 핵심 항공 & 숙소 요약 배너 -->
+      <div class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-rose-500 rounded-2xl p-4 sm:p-5 text-white shadow-md">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3 flex items-start gap-2.5">
+            <i data-lucide="plane-landing" class="w-4 h-4 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="text-xs text-indigo-100 font-medium">항공 & 입국</p>
+              <p class="font-semibold">11/30 14:00 고베공항 도착</p>
+              <p class="text-xs text-white/90">12/05 18:00 간사이공항 출국</p>
+            </div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3 flex items-start gap-2.5">
+            <i data-lucide="bed-double" class="w-4 h-4 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="text-xs text-indigo-100 font-medium">확정 숙소</p>
+              <p class="font-semibold truncate">11/30 다이와 로이넷 고베 산노미야</p>
+              <p class="text-xs text-white/90 truncate">12/1~5 일 그랜드 우메다 (1801476311)</p>
+            </div>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl p-3 flex items-start gap-2.5">
+            <i data-lucide="ticket" class="w-4 h-4 mt-0.5 shrink-0"></i>
+            <div>
+              <p class="text-xs text-indigo-100 font-medium">바우처 등록 완료 (6건)</p>
+              <p class="font-semibold">Visit Japan · 씨월드 · ACLE 직관</p>
+              <p class="text-xs text-white/90">우메다 호텔 · USJ · 공중정원 전망대</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 해산물 주의 · 식당 주문 치트시트 -->
+      <details class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 sm:px-5 sm:py-3.5 shadow-xs group">
+        <summary class="flex items-center justify-between cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-900">
+            <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[11px]">⚠️ 식단 주의</span>
+            <span>해산물 · 다시(가쓰오부시) 회피 가이드 & 일본어 주문 카드</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-700 group-open:hidden">펼쳐보기 ▾</span>
+          <span class="text-xs font-semibold text-amber-700 hidden group-open:inline">접기 ▴</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-amber-200/70 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-amber-950">
+          <div class="bg-white/80 rounded-xl p-3 space-y-1.5">
+            <p class="font-bold text-rose-700">🚫 피할 메뉴 & 메뉴판 한자</p>
+            <p><strong class="text-slate-800">피할 메뉴:</strong> 스시, 회덮밥, 타코야키, 해산물 꼬치/오코노미야키, 가쓰오부시 육수(우동·된장국)</p>
+            <p><strong class="text-slate-800">주의 한자:</strong> <span class="font-mono bg-rose-50 text-rose-700 px-1.5 py-0.5 rounded">魚(생선) · 海老(새우) · 蟹(게) · 貝(조개) · イカ(오징어) · タコ(문어)</span></p>
+          </div>
+          <div class="bg-white/80 rounded-xl p-3 space-y-1.5">
+            <p class="font-bold text-indigo-700">🗣️ 식당 직원에게 보여줄 문구</p>
+            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <div>
+                <p class="font-bold text-slate-900">魚介類は食べられません</p>
+                <p class="text-[11px] text-slate-500">해산물은 못 먹어요 (교카이루이와 타베라레마센)</p>
+              </div>
+              <button type="button" onclick="copyTextToClipboard('魚介類は食べられません', '일본어 문구가 복사되었습니다.')" class="px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-semibold shrink-0">복사</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <div>
+                <p class="font-bold text-slate-900">出汁(だし)なしでお願いします</p>
+                <p class="text-[11px] text-slate-500">다시(생선 육수) 없이 부탁합니다</p>
+              </div>
+              <button type="button" onclick="copyTextToClipboard('出汁なしでお願いします', '일본어 문구가 복사되었습니다.')" class="px-2 py-1 rounded bg-indigo-50 text-indigo-700 font-semibold shrink-0">복사</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 일자 선택 탭 (Day 1 ~ Day 6) -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="day-tabs"></div>
+
+      <!-- 선택된 일자의 요약 & 구글맵 전체 동선 카드 -->
+      <div id="day-header-card" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm"></div>
+
+      <!-- Day 2 전용: 고베 스마 씨월드 공연 & 먹이주기 시간표 카드 -->
+      <div id="seaworld-schedule-card" class="hidden bg-sky-50/90 border border-sky-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md bg-sky-600 text-white text-[11px] font-bold">🐬 스마 씨월드 공식 시간표</span>
+              <span class="text-xs font-bold text-sky-900">11:00 입장 · 15:15 뷔페 맞춤 황금 동선</span>
+            </div>
+            <p class="text-xs text-sky-800 mt-1">11:00 입장 직후 돌고래(11:00) → 범고래(11:45) → 펭귄 산책(13:45) → 뷔페(15:15) 순서가 가장 알차요!</p>
+          </div>
+        </div>
+
+        <!-- 3열 핵심 시간표 요약 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-white rounded-xl p-3 border border-sky-100 space-y-1.5">
+            <p class="font-extrabold text-sky-900 flex items-center gap-1">🐋 메인 스타디움 공연</p>
+            <div class="space-y-1 text-slate-700">
+              <p><strong class="text-indigo-700">범고래 (ORCA STADIUM):</strong><br/>11:45 · 14:00 · 16:30</p>
+              <p><strong class="text-sky-700">돌고래 (DOLPHIN STADIUM):</strong><br/>11:00 · 13:00 · 15:30 · <span class="text-slate-400">17:30(나이트)</span></p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-3 border border-sky-100 space-y-1.5">
+            <p class="font-extrabold text-sky-900 flex items-center gap-1">🐧 산책 & 토크 이벤트</p>
+            <div class="space-y-1 text-slate-700">
+              <p><strong class="text-rose-600">펭귄 산책 (Penguin Walk):</strong><br/>13:45 (AQUALIVE · Rocky Terrace)</p>
+              <p><strong class="text-slate-800">토크 이벤트 (Talk Event):</strong><br/>15:00 (ORCA HALL)</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-3 border border-sky-100 space-y-1.5">
+            <p class="font-extrabold text-sky-900 flex items-center gap-1">🐟 먹이 주기 · 교감 체험</p>
+            <div class="space-y-1 text-slate-700">
+              <p><strong>먹이주기(AQUALIVE):</strong> 펭귄 12:00·15:00 / 바다사자 12:30·15:30 / 물범 12:45·15:45 / 오션 15:00</p>
+              <p><strong>교감체험:</strong> 돌고래 11:30 / 백야드 11:30·14:00 / 바다거북 13:00·16:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 카테고리 필터 (전체 / 식사 추천 / 예약 확정) -->
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap" id="itinerary-filters">
+          <button type="button" onclick="setItineraryFilter('all')" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all">전체 일정</button>
+          <button type="button" onclick="setItineraryFilter('food')" data-filter="food" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all">🍽️ 추천 맛집만</button>
+          <button type="button" onclick="setItineraryFilter('booked')" data-filter="booked" class="filter-chip px-3 py-1.5 rounded-full text-xs font-semibold transition-all">⭐ 예약 확정</button>
+        </div>
+        <span class="text-xs text-slate-400">바우처 연결 일정은 바로 QR·예약번호 확인 가능</span>
+      </div>
+
+      <!-- 타임라인 리스트 -->
+      <div id="timeline-container" class="space-y-3.5"></div>
+
+      <!-- 일자별 커플 메모장 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="notebook-pen" class="w-4 h-4 text-indigo-600"></i>
+            <span id="memo-day-label">Day 1</span> 커플 메모
+          </h3>
+          <span id="memo-saved-indicator" class="text-xs text-emerald-600 font-medium opacity-0 transition-opacity">자동 저장됨</span>
+        </div>
+        <textarea id="day-memo-input" rows="2" placeholder="예약 번호, 가고 싶은 소품샵, 커플 사진 스팟 등을 자유롭게 적어보세요..." class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"></textarea>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: 바우처 & 티켓 월렛 (VOUCHERS)                                 -->
+    <!-- ===================================================================== -->
+    <section id="page-vouchers" class="hidden space-y-5">
+      <!-- 상단 바우처 월렛 헤더 & 일차별 필터 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">예약 바우처 · QR 티켓 월렛</h2>
+              <span id="voucher-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">6건</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">입국 QR · 경기 좌석 · 호텔 확정번호 · 입장권 코드를 원클릭 복사하고 QR 캡처 사진도 보관하세요.</p>
+          </div>
+          <button type="button" onclick="openAddVoucherModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs shrink-0 transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i> 바우처 직접 추가
+          </button>
+        </div>
+
+        <!-- 일차별 빠른 필터 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="voucher-day-filters"></div>
+
+        <!-- 현지 제시 안내 팁 -->
+        <div class="bg-amber-50/90 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <span><strong>현지 스캔 팁:</strong> 각 바우처 카드의 <strong>[📷 QR 이미지 첨부]</strong> 버튼으로 휴대폰에 저장된 원본 QR 캡처 사진을 등록해 두시면, 오프라인 상태에서도 <strong>[🔍 QR 원본 크게 보기]</strong>로 바로 확대해 제시할 수 있습니다.</span>
+        </div>
+      </div>
+
+      <!-- 바우처 카드 리스트 -->
+      <div id="vouchers-list-container" class="space-y-4"></div>
+
+      <!-- 바우처 초기화 -->
+      <div class="flex justify-end">
+        <button type="button" onclick="openConfirmModal('바우처 목록을 기본 등록 상태로 초기화할까요?', resetVouchers)" class="text-xs text-slate-400 hover:text-rose-500 flex items-center gap-1 transition-colors px-2 py-1">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 기본 바우처 목록으로 복원
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: 체크리스트 (CHECKLIST)                                         -->
+    <!-- ===================================================================== -->
+    <section id="page-checklist" class="hidden space-y-5">
+      <!-- 진행률 대시보드 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">여행 준비 체크리스트</h2>
+            <p class="text-xs text-slate-500 mt-0.5">11월 말~12월 초 간사이(3~14°C) 날씨와 직관/USJ에 맞춘 필수품</p>
+          </div>
+          <div class="text-right">
+            <span id="checklist-percent" class="text-2xl font-extrabold text-indigo-600">0%</span>
+            <p id="checklist-count" class="text-xs text-slate-500">0 / 0 완료</p>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 새 항목 추가 폼 -->
+      <form id="add-checklist-form" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-2.5">
+        <select id="new-check-category" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="필수 서류 & 예약">📄 필수 서류 & 예약</option>
+          <option value="의류 & 방한용품">🧥 의류 & 방한용품</option>
+          <option value="전자기기 & 통신">📱 전자기기 & 통신</option>
+          <option value="세면 & 상비약">🧴 세면 & 상비약</option>
+          <option value="커플 여행 꿀템">💑 커플 여행 꿀템</option>
+        </select>
+        <input id="new-check-text" type="text" placeholder="추가할 준비물을 입력하세요 (예: 유니폼, 보조배터리)" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" required />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i> 추가
+        </button>
+      </form>
+
+      <!-- 체크리스트 카테고리별 그룹 -->
+      <div id="checklist-groups" class="space-y-4"></div>
+
+      <!-- 초기화 버튼 -->
+      <div class="flex justify-end">
+        <button type="button" onclick="openConfirmModal('체크리스트를 기본 추천 목록으로 초기화할까요?', resetChecklist)" class="text-xs text-slate-400 hover:text-rose-500 flex items-center gap-1 transition-colors px-2 py-1">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 기본 목록으로 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: 예산 (BUDGET)                                                 -->
+    <!-- ===================================================================== -->
+    <section id="page-budget" class="hidden space-y-5">
+      <!-- 환율 설정 & 요약 카드 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">2인 커플 여행 예산 관리</h2>
+            <p class="text-xs text-slate-500">엔화(JPY)와 원화(KRW)를 실시간 환율로 자동 계산해드려요</p>
+          </div>
+          <!-- 환율 입력 -->
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 self-start sm:self-auto">
+            <span class="text-xs font-semibold text-slate-600">적용 환율: 100¥ =</span>
+            <input id="exchange-rate-input" type="number" min="500" max="1500" step="10" value="900" class="w-16 text-right font-bold text-sm text-indigo-600 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-slate-600">원</span>
+          </div>
+        </div>
+
+        <!-- 3개 핵심 지표 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4">
+            <p class="text-xs font-medium text-indigo-600">총 예상 예산 (2인 합계)</p>
+            <p id="budget-total-krw" class="text-xl font-extrabold text-slate-900 mt-1">₩0</p>
+            <p id="budget-total-jpy" class="text-xs text-slate-500 mt-0.5">약 ¥0</p>
+          </div>
+          <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-4">
+            <p class="text-xs font-medium text-rose-600">1인당 예상 경비 (÷2)</p>
+            <p id="budget-per-person" class="text-xl font-extrabold text-slate-900 mt-1">₩0</p>
+            <p class="text-xs text-slate-500 mt-0.5">커플 50:50 정산 기준</p>
+          </div>
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-4">
+            <p class="text-xs font-medium text-emerald-700">결제 완료 / 남은 예산</p>
+            <p id="budget-paid-krw" class="text-xl font-extrabold text-emerald-700 mt-1">₩0</p>
+            <p id="budget-remain-krw" class="text-xs text-slate-500 mt-0.5">남은 예산: ₩0</p>
+          </div>
+        </div>
+
+        <!-- 카테고리별 비중 바 -->
+        <div>
+          <p class="text-xs font-semibold text-slate-600 mb-2">카테고리별 지출 비중</p>
+          <div id="budget-category-bars" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 새 예산 항목 추가 폼 -->
+      <form id="add-budget-form" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600"></i> 지출/예산 항목 추가
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <select id="budget-category" class="sm:col-span-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="항공/숙소">✈️ 항공/숙소</option>
+            <option value="티켓/입장권">🎟️ 티켓/입장권</option>
+            <option value="식비/카페">🍜 식비/카페</option>
+            <option value="대중교통">🚆 대중교통</option>
+            <option value="쇼핑/기타">🛍️ 쇼핑/기타</option>
+          </select>
+          <input id="budget-title" type="text" placeholder="항목명 (예: 도톤보리 오코노미야키)" class="sm:col-span-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" required />
+          <div class="sm:col-span-3 flex gap-1.5">
+            <input id="budget-amount" type="number" min="0" placeholder="금액" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" required />
+            <select id="budget-currency" class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="JPY">¥ 엔</option>
+              <option value="KRW">₩ 원</option>
+            </select>
+          </div>
+          <button type="submit" class="sm:col-span-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2.5 transition-colors">
+            추가
+          </button>
+        </div>
+      </form>
+
+      <!-- 예산 항목 리스트 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+          <span class="text-xs font-bold text-slate-600">세부 내역 (클릭하여 결제완료 상태 변경)</span>
+          <button type="button" onclick="openConfirmModal('예산 목록을 기본 추천 내역으로 초기화할까요?', resetBudget)" class="text-xs text-slate-400 hover:text-rose-500 flex items-center gap-1 transition-colors">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 초기화
+          </button>
+        </div>
+        <div id="budget-list" class="divide-y divide-slate-100"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5~7: 디저트 / 카페 / 맛집 카테고리별 도감 & 구글지도 연동          -->
+    <!-- ===================================================================== -->
+    <section id="page-directory" class="hidden space-y-5">
+      <!-- 상단 헤더 & CSV 가져오기 / 구글맵 내보내기 바 -->
+      <div id="dir-drop-zone" class="bg-white rounded-2xl border-2 border-dashed border-slate-200 hover:border-indigo-300 p-4 sm:p-5 shadow-sm space-y-4 transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="dir-title" class="text-lg sm:text-xl font-bold text-slate-900">간사이 디저트 도감</h2>
+              <span id="dir-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">0곳</span>
+              <span id="dir-source-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">기본 샘플</span>
+            </div>
+            <p id="dir-subtitle" class="text-xs text-slate-500 mt-1">보유하신 CSV 파일 3개를 한 번에 선택하거나 여기에 끌어다 놓으면 120·80·90개 전체가 자동 분류됩니다.</p>
+          </div>
+
+          <!-- CSV 업로드 & 구글맵 액션 버튼 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="dir-csv-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span id="dir-upload-label">CSV 불러오기 (3개 동시 가능)</span>
+            </label>
+            <input id="dir-csv-input" type="file" accept=".csv,text/csv" multiple class="hidden" onchange="handleDirectoryCsvUpload(event)" />
+
+            <button type="button" onclick="openPasteCsvModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">
+              <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+              CSV 붙여넣기
+            </button>
+
+            <button type="button" onclick="openFavoritesInGoogleMaps()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="map-pinned" class="w-4 h-4"></i>
+              찜한곳 구글맵 동선
+            </button>
+
+            <button type="button" onclick="exportDirectoryCsv()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors" title="Google My Maps 가져오기용 CSV 다운로드">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              My Maps CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- 3개 탭 데이터 반영 현황 & CSV 파일 안내 팁 -->
+        <div id="dir-csv-banner" class="bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+          <div class="space-y-1">
+            <div class="flex items-start sm:items-center gap-2">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5 sm:mt-0"></i>
+              <span id="dir-file-hint">파일 선택 창에서 <strong class="text-slate-800">desserts(120) · cafes(80) · gourmet(90) CSV</strong>를 다중 선택하면 각 탭에 자동 배치됩니다.</span>
+            </div>
+            <p id="dir-status-summary" class="text-[11px] text-slate-500 pl-6">저장 현황: 디저트 10곳(샘플) · 카페 9곳(샘플) · 맛집 9곳(샘플)</p>
+          </div>
+          <button type="button" onclick="openConfirmModal('현재 탭의 목록을 기본 샘플 리스트로 되돌릴까요?', resetCurrentDirectory)" class="text-slate-400 hover:text-rose-500 font-medium self-end sm:self-auto shrink-0 transition-colors">
+            기본값 복원
+          </button>
+        </div>
+
+        <!-- 검색 & 지역 필터 & 찜 필터 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="md:col-span-6 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="dir-search-input" type="text" oninput="onDirectorySearch(this.value)" placeholder="상호명, 대표 메뉴, 지역, 메모 검색..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all" />
+          </div>
+          <div class="md:col-span-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="dir-city-filters"></div>
+        </div>
+
+        <!-- 카테고리 필터 칩 -->
+        <div class="flex items-center gap-1.5 flex-wrap pt-1" id="dir-category-filters"></div>
+      </div>
+
+      <!-- 카테고리별 그룹 목록 컨테이너 -->
+      <div id="dir-groups-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 8: 쇼핑 브랜드 매장 & 돈키호테 쇼핑리스트 (SHOPPING)             -->
+    <!-- ===================================================================== -->
+    <section id="page-shopping" class="hidden space-y-5">
+      <!-- 상단 배너 & 서브 탭 전환 (브랜드 매장 / 돈키호테 리스트) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">간사이 쇼핑 브랜드 & 돈키호테 리스트</h2>
+            <p class="text-xs text-slate-500 mt-0.5">미즈노·꼼데가르송 등 주요 매장 구글맵 바로가기 & 돈키호테 장바구니 체크리스트</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+            <button type="button" onclick="setShoppingSubTab('stores')" id="shop-subtab-stores" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all">
+              🛍️ 브랜드 · 매장
+            </button>
+            <button type="button" onclick="setShoppingSubTab('donki')" id="shop-subtab-donki" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all">
+              🐧 돈키호테 목록
+            </button>
+          </div>
+        </div>
+
+        <!-- 면세 쇼핑 핵심 꿀팁 배너 -->
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-3.5 py-2.5 text-xs text-indigo-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-start sm:items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-[11px] shrink-0">TAX-FREE 팁</span>
+            <span>같은 매장 하루 <strong>5,000엔(세전) 이상</strong> 구매 시 면세! 여권 실물 필수 지참 · 백화점(한큐/다이마루)은 게스트 5% 할인 쿠폰도 꼭 챙기세요.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: 쇼핑 브랜드 & 매장 목록 -->
+      <div id="shopping-stores-view" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+            <div class="md:col-span-6 relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="shop-search-input" type="text" oninput="onShoppingSearch(this.value)" placeholder="브랜드명(미즈노, 꼼데가르송), 매장명, 특징 검색..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all" />
+            </div>
+            <div class="md:col-span-6 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+              <div class="flex items-center gap-1.5" id="shop-city-filters"></div>
+              <button type="button" onclick="openFavoriteStoresInGoogleMaps()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+                <i data-lucide="map-pinned" class="w-3.5 h-3.5"></i>
+                찜한 매장 동선
+              </button>
+            </div>
+          </div>
+
+          <!-- 브랜드/카테고리 필터 칩 -->
+          <div class="flex items-center gap-1.5 flex-wrap pt-0.5" id="shop-brand-filters"></div>
+        </div>
+
+        <!-- 브랜드 매장 카드 컨테이너 -->
+        <div id="shop-stores-container" class="space-y-4"></div>
+      </div>
+
+      <!-- SUB-VIEW B: 돈키호테 쇼핑 리스트 -->
+      <div id="shopping-donki-view" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-1.5">
+                🐧 돈키호테 필수 쇼핑 체크리스트
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">매장에서 장바구니에 담으며 하나씩 체크해보세요 (자동 저장)</p>
+            </div>
+            <div class="text-right">
+              <span id="donki-percent" class="text-xl sm:text-2xl font-extrabold text-indigo-600">0%</span>
+              <p id="donki-count" class="text-xs text-slate-500">0 / 0 담음</p>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="donki-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-[11px] sm:text-xs text-amber-900">
+            <strong>✈️ 귀국 수하물 주의:</strong> 곤약젤리·액체류·화장품(100ml 초과)은 반드시 <strong>위탁수하물</strong>에 넣으시고, 면세 봉투는 출국 전까지 뜯지 마세요!
+          </div>
+        </div>
+
+        <form id="add-donki-form" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-2.5">
+          <select id="new-donki-category" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="💊 의약품 & 파스">💊 의약품 & 파스</option>
+            <option value="💄 뷰티 & 헤어">💄 뷰티 & 헤어</option>
+            <option value="🍫 간식 & 라멘">🍫 간식 & 라멘</option>
+            <option value="🏠 생활 & 선물꿀템">🏠 생활 & 선물꿀템</option>
+          </select>
+          <input id="new-donki-text" type="text" placeholder="살 물건 입력 (예: 동전파스 2통, 킷캣 녹차맛)" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" required />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i> 추가
+          </button>
+        </form>
+
+        <div id="donki-groups-container" class="space-y-4"></div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="openConfirmModal('돈키호테 쇼핑 목록을 기본 추천 리스트로 초기화할까요?', resetDonkiList)" class="text-xs text-slate-400 hover:text-rose-500 flex items-center gap-1 transition-colors px-2 py-1">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 기본 추천 목록으로 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 모바일 하단 고정 네비게이션 바 (8탭) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 z-40 px-0.5 py-1.5 shadow-lg" aria-label="모바일 하단 메뉴">
+    <div class="grid grid-cols-8 gap-0.5 max-w-lg mx-auto">
+      <button type="button" onclick="switchPage('itinerary')" id="mob-nav-itinerary" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="map" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">일정</span>
+      </button>
+      <button type="button" onclick="switchPage('vouchers')" id="mob-nav-vouchers" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="qr-code" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">바우처</span>
+      </button>
+      <button type="button" onclick="switchPage('checklist')" id="mob-nav-checklist" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="check-square" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">체크</span>
+      </button>
+      <button type="button" onclick="switchPage('budget')" id="mob-nav-budget" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">예산</span>
+      </button>
+      <button type="button" onclick="switchPage('desserts')" id="mob-nav-desserts" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="cake-slice" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">디저트</span>
+      </button>
+      <button type="button" onclick="switchPage('cafes')" id="mob-nav-cafes" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="coffee" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">카페</span>
+      </button>
+      <button type="button" onclick="switchPage('gourmet')" id="mob-nav-gourmet" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="utensils" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">맛집</span>
+      </button>
+      <button type="button" onclick="switchPage('shopping')" id="mob-nav-shopping" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg transition-colors">
+        <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[9px] font-semibold">쇼핑</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 숨김 QR 이미지 첨부 파일 인풋 -->
+  <input id="voucher-image-input" type="file" accept="image/*" class="hidden" onchange="handleVoucherImageSelect(event)" />
+
+  <!-- QR 원본 이미지 확대 보기 모달 -->
+  <div id="qr-viewer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeQrViewerModal()">
+    <div class="bg-white rounded-2xl max-w-md w-full p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="qr-viewer-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">바우처 QR 이미지</h3>
+        <button type="button" onclick="closeQrViewerModal()" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center max-h-[72vh]">
+        <img id="qr-viewer-img" src="" alt="바우처 QR 원본" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+      <p class="text-[11px] text-center text-slate-500">화면 밝기를 최대로 높여 개찰구·매표소에 스캔해 주세요.</p>
+    </div>
+  </div>
+
+  <!-- 새 바우처 추가 모달 -->
+  <div id="add-voucher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">새 예약 바우처 추가</h3>
+        <button type="button" onclick="closeAddVoucherModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="add-voucher-form" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">사용 일정</label>
+            <select id="new-voucher-day" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+              <option value="11/30 (Day 1)">11/30 (Day 1)</option>
+              <option value="12/01 (Day 2)">12/01 (Day 2)</option>
+              <option value="12/02 (Day 3)">12/02 (Day 3)</option>
+              <option value="12/03 (Day 4)">12/03 (Day 4)</option>
+              <option value="12/04 (Day 5)">12/04 (Day 5)</option>
+              <option value="12/05 (Day 6)">12/05 (Day 6)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">분류</label>
+            <select id="new-voucher-cat" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold">
+              <option value="항공 · 교통">✈️ 항공 · 교통</option>
+              <option value="숙소">🏨 숙소</option>
+              <option value="입장권 · 티켓">🎟️ 입장권 · 티켓</option>
+              <option value="식사 예약">🍽️ 식사 예약</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">바우처 / 예약명</label>
+          <input id="new-voucher-title" type="text" placeholder="예: 다이와 로이넷 고베 산노미야" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">예약번호 / 티켓코드</label>
+          <input id="new-voucher-code" type="text" placeholder="예: ABC123456" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-mono" required />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">이용 안내 및 메모</label>
+          <input id="new-voucher-note" type="text" placeholder="예: 15:00 체크인 / 프런트 여권 제시" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAddVoucherModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 커스텀 확인 모달 (alert/confirm 대체) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">확인해주세요</h3>
+          <p id="confirm-modal-msg" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">취소</button>
+        <button type="button" id="confirm-modal-ok" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition-colors">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV 텍스트 직접 붙여넣기 모달 -->
+  <div id="paste-csv-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="paste-csv-title" class="text-base font-bold text-slate-900">CSV 내용 직접 붙여넣기</h3>
+          <p class="text-xs text-slate-500 mt-0.5">CSV 파일을 메모장이나 엑셀에서 복사한 뒤 아래에 붙여넣어 주세요.</p>
+        </div>
+        <button type="button" onclick="closePasteCsvModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <textarea id="paste-csv-textarea" rows="8" placeholder="Name,Category,City,Address,Description&#10;리쿠로 오지상,치즈케이크,오사카,Osaka Namba,..." class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closePasteCsvModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">취소</button>
+        <button type="button" onclick="applyPastedCsv()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors">목록에 반영하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    알림 메시지
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 여행 일정 데이터 (11/30 ~ 12/05, 5박 6일 고베 · 오사카 · 교토)
+    // =========================================================================
+    const ITINERARY_DATA = [
+      {
+        day: 1,
+        date: "11월 30일 (월)",
+        shortDate: "11/30 월",
+        city: "고베",
+        title: "고베 도착 & 이국적인 항구 야경 데이트 (6~14°C)",
+        hotel: "다이와 로이넷 호텔 고베 산노미야",
+        transitSummary: "포트라이너(고베공항→산노미야 약 18분, 340엔) · 시티루프 버스/도보",
+        routeOrigin: "Kobe Airport, Japan",
+        routeDestination: "Kobe Harborland, Japan",
+        routeWaypoints: [
+          "Daiwa Roynet Hotel Kobe Sannomiya",
+          "Kitano Ijinkan-Gai, Kobe",
+          "Steakland Kobe"
+        ],
+        items: [
+          {
+            time: "14:00",
+            category: "transit",
+            badge: "도착 · 입국 QR",
+            booked: true,
+            voucherId: "v_vjw",
+            title: "고베 공항 도착 (Visit Japan Web QR) & 산노미야 이동",
+            desc: "입국 심사·세관 신고 시 Visit Japan Web QR(KIM JAEDEOK) 제시 후 터미널 앞 고베공항역에서 산노미야 방면 포트라이너 탑승.",
+            transit: "포트라이너 고베공항역 → 종점 산노미야역 (약 18분, 인당 340엔)",
+            mapQuery: "Kobe Airport, Hyogo, Japan"
+          },
+          {
+            time: "14:50",
+            category: "hotel",
+            badge: "예약 확정 · 숙소",
+            booked: true,
+            title: "다이와 로이넷 호텔 고베 산노미야 체크인",
+            desc: "호텔 체크인(또는 프런트 짐 보관) 후 가벼운 차림으로 산책 시작. 저녁 항구 야경은 바닷바람이 차니 외투를 챙기세요.",
+            transit: "산노미야역 동쪽 출구에서 도보 약 7분",
+            mapQuery: "Daiwa Roynet Hotel Kobe Sannomiya"
+          },
+          {
+            time: "15:30",
+            category: "spot",
+            badge: "관광 · 산책",
+            title: "기타노이진칸 & 이쿠타 신사 산책",
+            desc: "유럽풍 저택 거리 기타노이진칸과 도심 속 붉은 도리이가 인상적인 이쿠타 신사 산책. 등록문화재 스타벅스도 들러보세요.",
+            transit: "산노미야역 북쪽 방면 도보 약 10~15분",
+            mapQuery: "Kitano Ijinkan-Gai, Kobe"
+          },
+          {
+            time: "17:15",
+            category: "food",
+            badge: "🍽️ 저녁 추천 (육류)",
+            title: "고베규 철판 스테이크 (스테이크랜드) 또는 야키니쿠·야키토리",
+            desc: "인증 고베규 표기를 확인하고 즐기는 철판 스테이크! 대안으로 직접 구워 먹는 소고기 야키니쿠나 닭꼬치(야키토리)도 좋아요.",
+            transit: "한큐 고베산노미야역 서쪽 출구 도보 2분",
+            mapQuery: "Steakland Kobe-kan, Sannomiya"
+          },
+          {
+            time: "19:00",
+            category: "spot",
+            badge: "야경 · 데이트",
+            title: "하버랜드 · 메리켄 파크 · 고베 포트 타워 야경",
+            desc: "붉은 고베 포트 타워와 대관람차, 해변 산책로 야경 감상. 바닷바람이 불어 체감온도가 낮으니 따뜻하게 입으세요.",
+            transit: "JR 산노미야역 → JR 고베역 (약 3분) 후 도보 10분",
+            mapQuery: "Kobe Harborland umie MOSAIC"
+          }
+        ]
+      },
+      {
+        day: 2,
+        date: "12월 1일 (화)",
+        shortDate: "12/01 화",
+        city: "고베 → 오사카",
+        title: "고베 스마 씨월드 오르카 뷔페 & ACLE 직관 후 오사카 이동",
+        hotel: "일 그랜드 우메다 호텔 (확정번호 1801476311)",
+        transitSummary: "JR 고베선(약 15~20분) · 지하철 가이간선 · 오사카 이동(약 35~40분)",
+        routeOrigin: "Daiwa Roynet Hotel Kobe Sannomiya",
+        routeDestination: "Hotel Il Grande Umeda, Osaka",
+        routeWaypoints: [
+          "Nankinmachi Kobe Chinatown",
+          "Kobe Suma Sea World",
+          "Noevir Stadium Kobe"
+        ],
+        items: [
+          {
+            time: "09:30",
+            category: "transit",
+            badge: "체크아웃 · 짐 보관",
+            title: "체크아웃 & 산노미야역 코인로커에 큰 짐 보관",
+            desc: "코인로커 빈칸이 일찍 찰 수 있으니 체크아웃 직후 바로 보관하세요. 이동 전 난킨마치에서 교자·샤오룽바오로 가벼운 간식도 좋습니다.",
+            transit: "호텔 → JR 산노미야역 도보 7분",
+            mapQuery: "JR Sannomiya Station, Kobe"
+          },
+          {
+            time: "11:00",
+            category: "spot",
+            badge: "⭐ 바우처 · 황금 관람코스",
+            booked: true,
+            voucherId: "v_seaworld",
+            title: "고베 스마 씨월드 입장 & 공연 (돌고래 11:00 · 범고래 11:45 · 펭귄 13:45)",
+            desc: "11:00 이후 입장 바우처(A16894O2DXP74DM0)! 추천 동선: ① 11:00 돌고래 공연 → ② 11:45 범고래 공연(필수!) → ③ 12:30 바다사자·물범 먹이주기 → ④ 13:45 펭귄 산책(Rocky Terrace).",
+            transit: "JR 산노미야역 → JR 스마카이힌코엔역 (약 15~20분, 약 200엔) 도보 5분",
+            mapQuery: "Kobe Suma Sea World"
+          },
+          {
+            time: "15:15",
+            category: "food",
+            badge: "⭐ 예약 확정 · 뷔페",
+            booked: true,
+            title: "블루 오션 오르카 스타디움 뷔페 (15:15 예약)",
+            desc: "수조 속 범고래를 바라보며 즐기는 예약 뷔페(인당 약 6,000엔)! 해산물 제외 메뉴(로스트비프·그릴·파스타·디저트 등) 위주로 식사 후, 16:30 범고래 마지막 공연을 잠깐 보고 출발하세요.",
+            transit: "고베 스마 씨월드 오르카 스타디움 1층",
+            mapQuery: "Blue Ocean Orca Stadium, Kobe Suma Sea World"
+          },
+          {
+            time: "17:00",
+            category: "transit",
+            badge: "이동 · 경기 전 간식",
+            title: "노에비아 스타디움 고베 이동 (16:45~17:00 씨월드 출발)",
+            desc: "17:30 돌고래 나이트 공연은 경기 시간상 패스하고 이동합니다. 스마카이힌코엔역에서 JR(효고역) 또는 지하철 가이간선(미사키코엔역)으로 이동(총 약 35분).",
+            transit: "JR 스마카이힌코엔역 → (JR/지하철 가이간선 환승) → 미사키코엔역 도보 5분 (약 200~250엔)",
+            mapQuery: "Noevir Stadium Kobe"
+          },
+          {
+            time: "19:00",
+            category: "spot",
+            badge: "⭐ QR 티켓 · GATE B",
+            booked: true,
+            voucherId: "v_acle",
+            title: "ACLE 비셀 고베 vs 뉴캐슬 제츠 직관 ⚽",
+            desc: "19:00 킥오프! Big Stand / 217aisle / GATE B 입장 · 좌석 E-52steps 261번(#1) · 262번(#2). 야간 경기라 매우 쌀쌀하니 핫팩·방한복 필수!",
+            transit: "노에비아 스타디움 고베 (KOBE CITY MISAKI PARK STADIUM)",
+            mapQuery: "Noevir Stadium Kobe"
+          },
+          {
+            time: "21:10",
+            category: "hotel",
+            badge: "⭐ 바우처 · Late Check-in",
+            booked: true,
+            voucherId: "v_hotel_osaka",
+            title: "산노미야 짐 회수 → 일 그랜드 우메다 호텔 체크인",
+            desc: "확정번호 1801476311 (Late Check-in 23:00~00:00 요청 완료). 체크인 시 오사카부 숙박세 현장 지불. 편의점 야식으로 마무리하세요.",
+            transit: "산노미야 → (한큐/JR) 오사카·우메다 방면 이동 (약 35~40분) → Nishitenma 3-5-23",
+            mapQuery: "Hotel Il Grande Umeda, Osaka"
+          }
+        ]
+      },
+      {
+        day: 3,
+        date: "12월 2일 (수)",
+        shortDate: "12/02 수",
+        city: "오사카 (USJ)",
+        title: "유니버설 스튜디오 재팬 (USJ) 풀데이 (6~14°C)",
+        hotel: "일 그랜드 우메다 호텔",
+        transitSummary: "JR 오사카역 → JR 유메사키선 직통 (약 15분, 왕복 약 360엔)",
+        routeOrigin: "Hotel Il Grande Umeda, Osaka",
+        routeDestination: "Hotel Il Grande Umeda, Osaka",
+        routeWaypoints: [
+          "Universal Studios Japan",
+          "Universal CityWalk Osaka"
+        ],
+        items: [
+          {
+            time: "07:15",
+            category: "transit",
+            badge: "오픈런 이동",
+            title: "호텔 출발 → JR 오사카역 → 유니버설시티역",
+            desc: "08:00~08:30 입장을 목표로 출발! USJ 공식 앱을 미리 설치해 입장 직후 슈퍼 닌텐도 월드 정리권을 확보하세요.",
+            transit: "JR 오사카역 → JR 유메사키선 직통 유니버설시티역 (약 15분, 편도 약 180엔)",
+            mapQuery: "Universal-City Station, Osaka"
+          },
+          {
+            time: "08:30",
+            category: "spot",
+            badge: "⭐ 다이렉트 인 패스",
+            booked: true,
+            voucherId: "v_usj",
+            title: "유니버설 스튜디오 재팬 1 Day 패스 입장",
+            desc: "다이렉트 인 패스(AD00DIDAT1D00H · 성인 2매)! 게이트 개찰구에 1인 1QR(26829 / 26830) 스캔 후 입장. 12/2 워터월드 운휴.",
+            transit: "유니버설시티역에서 입구까지 도보 5분",
+            mapQuery: "Universal Studios Japan"
+          },
+          {
+            time: "12:30",
+            category: "food",
+            badge: "🍽️ 파크 내 점심 추천",
+            title: "키노피오 카페 또는 해리포터 스리 브룸스틱스",
+            desc: "슈퍼 닌텐도 월드 '키노피오 카페'(QR 예약) 또는 '스리 브룸스틱스'의 로스트 치킨·버터맥주 추천! 주문 시 해산물 포함 여부만 확인하세요.",
+            transit: "USJ 파크 내부",
+            mapQuery: "Kinopio's Cafe, Universal Studios Japan"
+          },
+          {
+            time: "18:00",
+            category: "spot",
+            badge: "크리스마스 야간 공연",
+            title: "USJ 크리스마스 야간 공연 & 일루미네이션",
+            desc: "화려한 크리스마스 트리와 호그와트 성 야간 쇼를 즐긴 뒤 20:30경 우메다 방면으로 복귀합니다.",
+            transit: "USJ 파크 내부",
+            mapQuery: "The Wizarding World of Harry Potter, USJ"
+          },
+          {
+            time: "21:00",
+            category: "food",
+            badge: "🍽️ 저녁 추천 (육류)",
+            title: "우메다 돈카츠 또는 돈코츠·쇼유 라멘 (육수 확인)",
+            desc: "두툼한 돼지고기 돈카츠 또는 돈코츠/쇼유 라멘으로 저녁 식사! 라멘 주문 시 국물에 생선/가쓰오부시 육수(魚介)가 들어가는지만 확인해 주세요.",
+            transit: "JR 유니버설시티역 → JR 오사카역 복귀",
+            mapQuery: "Osaka Station, Umeda"
+          }
+        ]
+      },
+      {
+        day: 4,
+        date: "12월 3일 (목)",
+        shortDate: "12/03 목",
+        city: "오사카 시내",
+        title: "오사카성 → 덴포잔 · 해유관 → 신세카이 · 도톤보리",
+        hotel: "일 그랜드 우메다 호텔",
+        transitSummary: "메트로 다니마치선 · 추오선 직통 · 사카이스지선 (하루 약 1,050엔)",
+        routeOrigin: "Hotel Il Grande Umeda, Osaka",
+        routeDestination: "Dotonbori, Osaka",
+        routeWaypoints: [
+          "Osaka Castle, Osaka",
+          "Osaka Aquarium Kaiyukan",
+          "Shinsekai Tsutenkaku, Osaka"
+        ],
+        items: [
+          {
+            time: "09:00",
+            category: "spot",
+            badge: "오전 · 역사 명소",
+            title: "오사카성 공원 산책 & 천수각 (10:00~12:00)",
+            desc: "메트로 다니마치선 다니마치4초메역 하차 후 도보 15분. 웅장한 오사카성 공원을 산책하고 천수각(인당 약 5,100원) 전망을 감상하세요.",
+            transit: "우메다·히가시우메다 → 다니마치선 다니마치4초메역 (약 240엔) 도보 15분",
+            mapQuery: "Osaka Castle, Osaka"
+          },
+          {
+            time: "12:00",
+            category: "food",
+            badge: "🍽️ 점심 추천",
+            title: "덴포잔 마켓플레이스 점심 (함바그 · 카레 · 규동 · 돈카츠)",
+            desc: "다니마치4초메역에서 메트로 추오선 직통으로 환승 없이 오사카코역 이동! 덴포잔 마켓플레이스에서 취향에 맞는 육류·양식 메뉴로 점심을 드세요.",
+            transit: "다니마치4초메역 → 메트로 추오선 직통 오사카코역 (약 20분, 약 290엔)",
+            mapQuery: "Tempozan Marketplace, Osaka"
+          },
+          {
+            time: "14:00",
+            category: "spot",
+            badge: "오후 · 대형 수족관",
+            title: "해유관 (가이유칸) 고래상어 대형 수조 관람 (14:00~17:00)",
+            desc: "세계 최대급 수조 속 고래상어를 만나는 시간! 실내 관람 코스라 전날 USJ로 쌓인 다리 피로를 풀기에 딱 좋아요. (입장 인당 약 22,900원~)",
+            transit: "덴포잔 마켓플레이스 바로 옆 도보 2분",
+            mapQuery: "Osaka Aquarium Kaiyukan"
+          },
+          {
+            time: "17:30",
+            category: "spot",
+            badge: "야경 · 레트로 거리",
+            title: "신세카이 & 츠텐카쿠 야경 산책",
+            desc: "오사카코역에서 추오선 탑승 후 사카이스지혼마치역에서 사카이스지선으로 환승해 에비스초역 하차! 화려한 간판과 츠텐카쿠 야경을 즐기세요.",
+            transit: "오사카코역 → 사카이스지혼마치(환승) → 에비스초역 (총 약 25~30분, 240~290엔)",
+            mapQuery: "Tsutenkaku, Shinsekai, Osaka"
+          },
+          {
+            time: "19:00",
+            category: "food",
+            badge: "🍽️ 저녁 추천 (해산물 제외)",
+            title: "신세카이 쿠시카츠(소·돼지·채소) & 도톤보리 돼지고기 오코노미야키",
+            desc: "신세카이 명물 쿠시카츠(소·돼지·채소 꼬치 선택, 같은 기름 튀김이 신경 쓰이면 오코노미야키 직행!) 후 도톤보리 산책. 오코노미야키는 '돼지고기(부타타마) · 가쓰오부시 제외'로 주문하세요!",
+            transit: "에비스초역에서 도톤보리 방면 도보 또는 지하철 1정거장 (귀가 시 미도스지선 이용)",
+            mapQuery: "Dotonbori, Osaka"
+          }
+        ]
+      },
+      {
+        day: 5,
+        date: "12월 4일 (금)",
+        shortDate: "12/04 금",
+        city: "교토 → 우메다",
+        title: "후시미 이나리 → 기요미즈데라 · 기온 → 아라시야마 → 우메다 야경",
+        hotel: "일 그랜드 우메다 호텔",
+        transitSummary: "JR 교토·나라선 · 게이한 본선 · 한큐 아라시야마/교토선 (하루 약 1,850엔)",
+        routeOrigin: "Hotel Il Grande Umeda, Osaka",
+        routeDestination: "Umeda Sky Building, Osaka",
+        routeWaypoints: [
+          "Fushimi Inari Taisha, Kyoto",
+          "Kiyomizu-dera, Kyoto",
+          "Arashiyama Bamboo Grove, Kyoto"
+        ],
+        items: [
+          {
+            time: "05:40",
+            category: "spot",
+            badge: "새벽 · 교토 필수 명소",
+            title: "후시미 이나리 신사 센본 도리이 (06:40~08:15)",
+            desc: "한적한 붉은 도리이 터널 인생샷을 위해 이른 출발! 요쓰쓰지 부근까지 왕복 산책. 새벽 기온이 3°C 내외로 가장 추우니 두꺼운 겉옷 필수(입장 무료).",
+            transit: "JR 오사카역 → JR 교토역(약 30분) → JR 나라선 환승 → 이나리역 하차 (총 약 55분, 730~760엔)",
+            mapQuery: "Fushimi Inari Taisha, Kyoto"
+          },
+          {
+            time: "08:15",
+            category: "spot",
+            badge: "오전 · 세계유산",
+            title: "기요미즈데라(청수사) · 산넨자카 · 니넨자카 (09:00~12:00)",
+            desc: "게이한 본선 후시미이나리역에서 기요미즈고조역 하차 후 오르막 도보(또는 택시 추천!). 본당 무대와 전통 거리 산넨자카·니넨자카를 거닐어 보세요.",
+            transit: "게이한 후시미이나리역 → 기요미즈고조역 (약 200엔) 후 도보 오르막 약 20~25분",
+            mapQuery: "Kiyomizu-dera, Kyoto"
+          },
+          {
+            time: "12:00",
+            category: "food",
+            badge: "🍽️ 점심 · 카페 추천",
+            title: "기온 하나미코지 점심(오야코동/규카츠) & % 아라비카 · 말차 소프트",
+            desc: "기온 거리 산책과 함께 닭고기 덮밥(오야코동)이나 규카츠로 점심 식사! 후식으로 '% 아라비카(응커피)' 라떼(550엔~)나 교토 말차 소프트(약 820엔)를 즐기세요.",
+            transit: "니넨자카 → 기온 하나미코지 도보 약 10분",
+            mapQuery: "% Arabica Kyoto Higashiyama"
+          },
+          {
+            time: "13:45",
+            category: "spot",
+            badge: "오후 · 자연 절경",
+            title: "아라시야마 치쿠린 대나무 숲 & 도게츠교 (14:30~17:00)",
+            desc: "가와라마치역에서 한큐 교토선 탑승 후 가쓰라역에서 아라시야마선 환승! 12월은 17시 전후 일몰이므로 대나무 숲과 도게츠교를 서둘러 둘러보세요.",
+            transit: "기온시조 → 가와라마치 도보 → 한큐선 가쓰라 환승 → 아라시야마역 (약 45분, 약 400엔)",
+            mapQuery: "Arashiyama Bamboo Grove, Kyoto"
+          },
+          {
+            time: "17:00",
+            category: "food",
+            badge: "⭐ 바우처 · 39층 교환",
+            booked: true,
+            voucherId: "v_sky",
+            title: "우메다 복귀 저녁 식사 & 우메다 스카이빌딩 공중정원 야경",
+            desc: "예약번호 UUW562499 (성인 2매)! 39층 매표소(09:30~22:00)에서 바우처 제시 후 실물 티켓 교환 (JR 오사카역 중앙 북쪽 출구 도보 7분).",
+            transit: "아라시야마역 → 가쓰라 환승 → 한큐 우메다역 (약 50분) 도보 10분",
+            mapQuery: "Umeda Sky Building, Osaka"
+          }
+        ]
+      },
+      {
+        day: 6,
+        date: "12월 5일 (토)",
+        shortDate: "12/05 토",
+        city: "오사카 → 출국",
+        title: "우메다 쇼핑 & 점심 후 간사이 공항 귀국 (18:00 출발 ✈️)",
+        hotel: "귀국 (18:00 간사이 공항 출국)",
+        transitSummary: "특급 하루카(오사카→간사이공항 약 50분, 지정석 2,910엔/자유석 2,380엔)",
+        routeOrigin: "Hotel Il Grande Umeda, Osaka",
+        routeDestination: "Kansai International Airport Terminal 1",
+        routeWaypoints: [
+          "Hankyu Umeda Main Store, Osaka",
+          "DON QUIJOTE Umeda Main Store"
+        ],
+        items: [
+          {
+            time: "10:30",
+            category: "hotel",
+            badge: "체크아웃 · 짐 보관",
+            voucherId: "v_hotel_osaka",
+            title: "11:00 전 일 그랜드 우메다 호텔 체크아웃 & 우메다 코인로커 보관",
+            desc: "바우처 기준 체크아웃 11:00! 체크아웃 후 JR 오사카역·우메다역 코인로커에 캐리어를 맡기고 마지막 쇼핑을 시작하세요.",
+            transit: "미나미모리마치역 → 히가시우메다역 (1정거장, 2분)",
+            mapQuery: "Hotel Il Grande Umeda, Osaka"
+          },
+          {
+            time: "11:00",
+            category: "spot",
+            badge: "마지막 면세 쇼핑",
+            title: "우메다 백화점 · 돈키호테 쇼핑 (면세 기준 5,000엔 이상)",
+            desc: "같은 매장 하루 5,000엔(약 42,500원) 이상 구매 시 면세 가능! 면세품은 수하물 위탁 전에 공항 세관 확인이 필요하니 영수증을 잘 챙기세요.",
+            transit: "우메다역 일대 도보 이동",
+            mapQuery: "Hankyu Umeda Main Store, Osaka"
+          },
+          {
+            time: "12:30",
+            category: "food",
+            badge: "🍽️ 마지막 점심 추천",
+            title: "우메다 돈카츠 · 호일 함바그(동양정) 또는 라멘",
+            desc: "출국 전 든든한 마지막 식사! 한큐삼번가 '동양정' 함박스테이크, 돈카츠, 또는 돈코츠 라멘을 추천합니다.",
+            transit: "우메다 지하상가·백화점 식당가",
+            mapQuery: "Toyotei Hankyu Sanbangai, Umeda"
+          },
+          {
+            time: "14:15",
+            category: "transit",
+            badge: "공항 이동",
+            title: "JR 오사카역 특급 하루카(약 50분) 또는 리무진 버스 탑승",
+            desc: "18:00 비행기 기준 최소 2시간 30분 전(15:15~15:30) 공항 도착 목표! 하루카 지정석(2,910엔) 또는 신한큐호텔 앞 리무진 버스(약 50~60분)가 편리합니다.",
+            transit: "JR 오사카역 승강장 → 특급 하루카 직통 간사이공항역 (약 50분)",
+            mapQuery: "Osaka Station, Umeda"
+          },
+          {
+            time: "15:20",
+            category: "transit",
+            badge: "세관 · 출국 수속",
+            title: "간사이 공항 도착 → 면세 세관 확인 → 수하물 위탁 & 출국 (18:00 ✈️)",
+            desc: "면세 구매품 세관 확인 후 수하물을 위탁하고, 출국장 내 면세점에서 로이스 초콜릿·킷캣 등 마지막 간식을 구매해 탑승하세요!",
+            transit: "간사이 국제공항 터미널",
+            mapQuery: "Kansai International Airport, Osaka"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 1-B. 예약 바우처 · QR 티켓 월렛 데이터 (업로드된 6종 바우처 반영)
+    // =========================================================================
+    const DEFAULT_VOUCHERS = [
+      {
+        id: 'v_vjw',
+        day: '11/30 (Day 1)',
+        category: '항공 · 교통',
+        provider: 'Visit Japan Web',
+        title: '일본 입국심사 · 세관신고 QR 코드',
+        subtitle: '2026-11-30 14:00 고베 공항 입국 시 제시 · KIM JAEDEOK',
+        codes: [
+          { label: '등록자 성명', value: 'KIM JAEDEOK' },
+          { label: '사용 시점', value: '11/30 고베공항 입국 심사 & 세관' }
+        ],
+        instructions: [
+          '고베 공항 입국 심사대 및 세관 전자신고 단말기에서 QR 코드를 스캔합니다.',
+          '동행자(커플) 분의 Visit Japan Web QR도 각각 본인 휴대폰(또는 동반가족 전환)으로 준비해 주세요.'
+        ],
+        mapQuery: 'Kobe Airport, Hyogo, Japan',
+        imageData: ''
+      },
+      {
+        id: 'v_seaworld',
+        day: '12/01 (Day 2)',
+        category: '입장권 · 티켓',
+        provider: 'JTRweb · NOL UNIVERSE',
+        title: '고베 스마 씨월드 1일권 (성인 2명 · 11:00 이후 입장)',
+        subtitle: '2026-12-01 (화) · Kobe Suma Seaworld Adult × 2',
+        codes: [
+          { label: '티켓 번호', value: 'A16894O2DXP74DM0' },
+          { label: '주문 번호 1', value: '16826038822046' },
+          { label: '주문 번호 2', value: '1228943652' }
+        ],
+        instructions: [
+          '입장 조건: 11:00 이후 입장 전용 티켓입니다.',
+          '황금 관람코스: 11:00 돌고래 공연 → 11:45 범고래 공연 → 13:45 펭귄 산책 → 15:15 오르카 뷔페.',
+          '별도 매표소 교환 없이 입구(1-3-5 Wakamiyacho, Suma Ward, Kobe)에서 QR 코드를 직접 제시하세요.'
+        ],
+        mapQuery: 'Kobe Suma Sea World',
+        imageData: ''
+      },
+      {
+        id: 'v_acle',
+        day: '12/01 (Day 2)',
+        category: '입장권 · 티켓',
+        provider: 'J.League Ticket (quick.pia.jp)',
+        title: 'ACLE 비셀 고베 vs 뉴캐슬 제츠 경기 티켓 (2매)',
+        subtitle: '2026-12-01 (화) 19:00 킥오프 · 노에비아 스타디움 고베',
+        codes: [
+          { label: '입장 게이트 · 구역', value: 'Big Stand / 217aisle / GATE B' },
+          { label: '티켓 #1 좌석', value: 'E-52steps / 261Seat' },
+          { label: '티켓 #2 좌석', value: 'E-52steps / 262Seat' }
+        ],
+        instructions: [
+          '경기장명: KOBE CITY MISAKI PARK STADIUM (노에비아 스타디움 고베) · GATE B로 입장하세요.',
+          'Big upper seat adult 연석(261번, 262번)이며, 입장 시 각 QR 코드(#1, #2)를 스캔합니다.'
+        ],
+        mapQuery: 'Noevir Stadium Kobe',
+        imageData: ''
+      },
+      {
+        id: 'v_hotel_osaka',
+        day: '12/01 (Day 2)',
+        category: '숙소',
+        provider: 'NOL · Hotel IL Grande Umeda',
+        title: '일 그랜드 우메다 호텔 (4박 · 12/01 ~ 12/05)',
+        subtitle: '예약자: KIM / JAEDEOK · Semi Double Room (Non-Smoking)',
+        codes: [
+          { label: '호텔 확정번호', value: '1801476311' },
+          { label: '체크인 · 아웃', value: '12/01 15:00 ~ 12/05 11:00' },
+          { label: 'NOL 고객센터', value: '1644-1346' }
+        ],
+        instructions: [
+          'Special Request: Late Check-in (23:00~00:00), 금연실 요청 반영 완료 (축구 경기 후 체크인).',
+          '주소: 3-5-23, Nishitenma, Kita-ku, Osaka, Japan · 조식 불포함.',
+          '오사카부 숙박세(1박 인당 200~500엔)는 체크인 시 프런트에서 별도 현장 지불합니다.'
+        ],
+        mapQuery: 'Hotel Il Grande Umeda, Osaka',
+        imageData: ''
+      },
+      {
+        id: 'v_usj',
+        day: '12/02 (Day 3)',
+        category: '입장권 · 티켓',
+        provider: 'USJ 다이렉트 인 · NOL UNIVERSE',
+        title: '유니버설 스튜디오 재팬 1 Day 스튜디오 패스 (성인 2매)',
+        subtitle: '2026-12-02 (수) 지정일 전용 · Adult (¥9,400)',
+        codes: [
+          { label: 'Ticket Code', value: 'AD00DIDAT1D00H' },
+          { label: '문의 번호', value: 'USJ-P1X000000JR99I' },
+          { label: '성인 1 QR ID', value: 'P:1302.0.261123.26829' },
+          { label: '성인 2 QR ID', value: 'P:1302.0.261123.26830' }
+        ],
+        instructions: [
+          '1인당 1매씩 개찰구 리더기에 QR 코드를 직접 대고 입장합니다 (QR 접힘·훼손 주의, 원본 바우처 권장).',
+          '슈퍼 닌텐도 월드 입장을 위해 USJ 공식 앱에 바우처 QR을 미리 등록해 두세요.'
+        ],
+        mapQuery: 'Universal Studios Japan',
+        imageData: ''
+      },
+      {
+        id: 'v_sky',
+        day: '12/04 (Day 5)',
+        category: '입장권 · 티켓',
+        provider: 'Klook · Umeda Sky Building',
+        title: '오사카 우메다 스카이빌딩 공중정원 전망대 티켓 (성인 2매)',
+        subtitle: '2026-12-04 (금) · 대표 예매자: KIM JAEDEOK',
+        codes: [
+          { label: '예약 번호', value: 'UUW562499' },
+          { label: '대표 바우처', value: 'KLK2130068926' },
+          { label: '성인 1 바우처', value: 'KLK5391745997' },
+          { label: '성인 2 바우처', value: 'KLK9666047625' }
+        ],
+        instructions: [
+          '교환처: 우메다 스카이빌딩 39층 매표소(09:30~22:00)에서 바우처 QR 제시 후 실물 티켓으로 교환하세요.',
+          '가는 길: JR 오사카역 중앙 북쪽 출구 도보 7분 / 미도스지선 우메다역 북쪽 개찰구 도보 10분 (재입장 불가).'
+        ],
+        mapQuery: 'Umeda Sky Building, Osaka',
+        imageData: ''
+      }
+    ];
+
+    // =========================================================================
+    // 2. 기본 체크리스트 데이터 (11월 말~12월 초 날씨 & 커플 특화)
+    // =========================================================================
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', category: '필수 서류 & 예약', text: '여권 (유효기간 6개월 이상 확인) & 여권 사본', done: false },
+      { id: 'c2', category: '필수 서류 & 예약', text: 'Visit Japan Web 입국/세관 QR (KIM JAEDEOK 완료 · 동행자 확인)', done: true },
+      { id: 'c3', category: '필수 서류 & 예약', text: '항공권 E-티켓 (고베 인 / 간사이 아웃)', done: false },
+      { id: 'c4', category: '필수 서류 & 예약', text: '호텔 바우처 (다이와 로이넷 / 일 그랜드 우메다 1801476311)', done: true },
+      { id: 'c5', category: '필수 서류 & 예약', text: '12/1 고베 스마 씨월드 1일권(11시 이후) & 15:15 오르카 뷔페 예약서', done: true },
+      { id: 'c6', category: '필수 서류 & 예약', text: '12/1 ACLE 비셀 고베 경기 티켓 (GATE B · E-52steps 261·262)', done: true },
+      { id: 'c7', category: '필수 서류 & 예약', text: '12/2 USJ 스튜디오 패스 다이렉트 인 (원본 바우처 준비)', done: true },
+      { id: 'c8', category: '필수 서류 & 예약', text: '트래블월렛/트래블로그 카드 + 엔화 현금(숙박세 포함) + 여행자 보험', done: false },
+      { id: 'c9', category: '의류 & 방한용품', text: '레이어드 방한복 & 두꺼운 겉옷 (교토 새벽 3°C · 야간 경기 대비)', done: false },
+      { id: 'c10', category: '의류 & 방한용품', text: '핫팩 & 목도리·장갑 (12/1 야간 축구 직관 & 12/2 USJ 필수!)', done: false },
+      { id: 'c11', category: '의류 & 방한용품', text: '발 편한 운동화 (USJ·교토 하루 2만 보 이상 대비)', done: false },
+      { id: 'c12', category: '의류 & 방한용품', text: '접이식 우산 (현지 편의점 구매도 가능)', done: false },
+      { id: 'c13', category: '전자기기 & 통신', text: '일본 eSIM / 유심 / 포켓와이파이 개통 확인', done: false },
+      { id: 'c14', category: '전자기기 & 통신', text: 'A타입(110V) 돼지코 어댑터 (2개 이상)', done: false },
+      { id: 'c15', category: '전자기기 & 통신', text: '보조배터리 (반드시 기내 수하물 휴대!) & 충전 케이블', done: false },
+      { id: 'c16', category: '세면 & 상비약', text: '개인 세면도구, 립밤·핸드크림, 감기약·소화제·휴족시간', done: false },
+      { id: 'c17', category: '커플 여행 꿀템', text: '면세 영수증 보관 파우치 (5,000엔 이상 · 수하물 위탁 전 세관 확인)', done: false },
+      { id: 'c18', category: '커플 여행 꿀템', text: '귀국 시 육가공품(소시지·육포·햄 등) 한국 반입 절대 금지 확인!', done: false }
+    ];
+
+    // =========================================================================
+    // 3. 기본 예산 데이터 (2인 합계 기준)
+    // =========================================================================
+    const DEFAULT_BUDGET = [
+      { id: 'b1', category: '티켓/입장권', title: '고베 스마 씨월드 입장권 (2인)', amount: 6200, currency: 'JPY', paid: true },
+      { id: 'b2', category: '티켓/입장권', title: '오르카 스타디움 뷔페 예약 (2인)', amount: 12000, currency: 'JPY', paid: true },
+      { id: 'b3', category: '티켓/입장권', title: 'ACLE 비셀 고베 경기 티켓 (2인)', amount: 8000, currency: 'JPY', paid: true },
+      { id: 'b4', category: '티켓/입장권', title: 'USJ 스튜디오 패스 입장권 (2인 · ¥9,400×2)', amount: 18800, currency: 'JPY', paid: true },
+      { id: 'b5', category: '티켓/입장권', title: '해유관(가이유칸) 입장권 (2인)', amount: 5400, currency: 'JPY', paid: false },
+      { id: 'b6', category: '티켓/입장권', title: '우메다 스카이빌딩 공중정원 전망대 (2인)', amount: 4000, currency: 'JPY', paid: true },
+      { id: 'b7', category: '티켓/입장권', title: '오사카성 천수각 + 기요미즈데라 입장권 (2인)', amount: 2200, currency: 'JPY', paid: false },
+      { id: 'b8', category: '대중교통', title: '고베·오사카·교토 대중교통비 (6일 2인 합계)', amount: 9200, currency: 'JPY', paid: false },
+      { id: 'b9', category: '대중교통', title: '특급 하루카 오사카→간사이공항 지정석 (2인)', amount: 5820, currency: 'JPY', paid: false },
+      { id: 'b10', category: '식비/카페', title: '6일 식비 & 카페 예산 (1일 인당 5만원×2인 기준)', amount: 600000, currency: 'KRW', paid: false },
+      { id: 'b11', category: '쇼핑/기타', title: '돈키호테·백화점 쇼핑 & 오사카 숙박세/로커 예비비', amount: 30000, currency: 'JPY', paid: false }
+    ];
+
+    // =========================================================================
+    // 4. 디저트 / 카페 / 맛집 기본 샘플 데이터 (CSV 업로드 시 전체 교체됨)
+    // =========================================================================
+    const DEFAULT_DIRECTORY_DATA = {
+      desserts: [
+        { id: 'd1', name: '프로인드리브(Freundlieb) 본점', city: '고베', category: '베이커리/파이', address: 'Ikutacho, Chuo-ku, Kobe', desc: '고베 대표 노포 베이커리, 미미(하트 파이)와 쿠키 선물 추천' },
+        { id: 'd2', name: '파티스리 투스투스(Tooth Tooth)', city: '고베', category: '케이크/타르트', address: 'Sannomiya, Chuo-ku, Kobe', desc: '고베 양과자의 자존심, 제철 과일 타르트 명가' },
+        { id: 'd3', name: '관음야(Kannonya) 모토마치 본점', city: '고베', category: '치즈케이크', address: 'Motomachi, Chuo-ku, Kobe', desc: '오븐에 구워 짭짤하고 진한 덴마크 치즈케이크' },
+        { id: 'd4', name: '리쿠로 오지상 난바 본점', city: '오사카', category: '치즈케이크', address: 'Namba, Chuo-ku, Osaka', desc: '갓 구운 퐁신퐁신 수플레 치즈케이크' },
+        { id: 'd5', name: '파블로(PABLO) 신사이바시점', city: '오사카', category: '치즈타르트', address: 'Shinsaibashi, Chuo-ku, Osaka', desc: '진한 크림치즈가 가득한 오사카 대표 치즈타르트' },
+        { id: 'd6', name: '하브스(HARBS) 다이마루 우메다점', city: '오사카', category: '케이크/밀크레이프', address: 'Umeda, Kita-ku, Osaka', desc: '과일이 층층이 들어간 시그니처 밀크레이프' },
+        { id: 'd7', name: '551 호라이 우메다 한큐점', city: '오사카', category: '간식/만두', address: 'Umeda, Kita-ku, Osaka', desc: '오사카 간식의 대명사 부타만(고기만두)' },
+        { id: 'd8', name: '츠지리(Gion Tsujiri) 기온 본점', city: '교토', category: '말차/파르페', address: 'Gionmachi, Higashiyama-ku, Kyoto', desc: '진한 우지 말차 소프트아이스크림과 파르페' },
+        { id: 'd9', name: '나카무라 토키치 교토역점', city: '교토', category: '말차/젤리', address: 'Kyoto Station, Shimogyo-ku, Kyoto', desc: '대나무 통에 담긴 생차 젤리와 말차 디저트' },
+        { id: 'd10', name: '마르벨(Malebranche) 키타야마 본점', city: '교토', category: '구움과자/랑그드샤', address: 'Kitayama, Kita-ku, Kyoto', desc: '교토 기념품 1순위 말차 랑그드샤 차노카' }
+      ],
+      cafes: [
+        { id: 'cf1', name: '스타벅스 고베 기타노이진칸점', city: '고베', category: '스페셜티/건축', address: 'Kitanocho, Chuo-ku, Kobe', desc: '등록유형문화재 목조 양옥 건물의 클래식한 스타벅스' },
+        { id: 'cf2', name: '니시무라 커피점(Nishimura Coffee) 본점', city: '고베', category: '킷사텐/핸드드립', address: 'Nakayamate-dori, Chuo-ku, Kobe', desc: '1948년 창업한 고베 대표 클래식 킷사텐' },
+        { id: 'cf3', name: '리마 커피(Lima Coffee) 모토마치', city: '고베', category: '로스터리/라떼', address: 'Sakaemachidori, Chuo-ku, Kobe', desc: '고베 항구 감성의 자가 로스팅 스페셜티 카페' },
+        { id: 'cf4', name: '파스텔(Path) / 나카자키초 카페거리', city: '오사카', category: '감성카페/브런치', address: 'Nakazakicho, Kita-ku, Osaka', desc: '우메다 도보권 아기자기한 골목 카페 투어 명소' },
+        { id: 'cf5', name: '글리치 커피(GLITCH COFFEE) 오사카', city: '오사카', category: '스페셜티/드립', address: 'Nakanoshima, Kita-ku, Osaka', desc: '싱글 오리진 핸드드립과 라떼로 유명한 하이엔드 커피' },
+        { id: 'cf6', name: '브루클린 로스팅 컴퍼니 기타하마', city: '오사카', category: '리버뷰/로스터리', address: 'Kitahama, Chuo-ku, Osaka', desc: '강변 테라스 뷰가 매력적인 오사카 대표 로스터리' },
+        { id: 'cf7', name: '% 아라비카(Arabica) 교토 히가시야마', city: '교토', category: '스페셜티/라떼', address: 'Hoshinocho, Higashiyama-ku, Kyoto', desc: '야사카의 탑 근처 교토 대표 응커피 인증샷 명소' },
+        { id: 'cf8', name: '스타벅스 교토 니넨자카 야사카차야점', city: '교토', category: '전통가옥/말차', address: 'Masuyacho, Higashiyama-ku, Kyoto', desc: '다다미방에서 즐기는 전통 목조 가옥 스타벅스' },
+        { id: 'cf9', name: '% 아라비카 교토 아라시야마점', city: '교토', category: '리버뷰/라떼', address: 'Sagatenryuji, Ukyo-ku, Kyoto', desc: '도게츠교와 강을 바라보며 마시는 카페라떼' }
+      ],
+      gourmet: [
+        { id: 'g1', name: '스테이크랜드 고베관', city: '고베', category: '고베규/스테이크', address: 'Kitanagasadori, Chuo-ku, Kobe', desc: '산노미야역 도보 2분, 가성비 좋은 정통 고베규 철판구이' },
+        { id: 'g2', name: '레드락(Red Rock) 모토마치점', city: '고베', category: '덮밥/육류', address: 'Motomachi, Chuo-ku, Kobe', desc: '수북이 쌓아올린 부드러운 로스트비프 덮밥 원조집' },
+        { id: 'g3', name: '로쇼키(Roshoki) 난킨마치', city: '고베', category: '중식/간식', address: 'Nankinmachi, Chuo-ku, Kobe', desc: '차이나타운 줄 서서 먹는 육즙 가득 부타만(고기만두)' },
+        { id: 'g4', name: '규카츠 모토무라 우메다점', city: '오사카', category: '규카츠/육류', address: 'Umeda, Kita-ku, Osaka', desc: '개인 화로에 원하는 굽기로 구워 먹는 바삭촉촉 규카츠' },
+        { id: 'g5', name: '미즈노(Mizuno) 오코노미야키', city: '오사카', category: '오코노미야키/철판', address: 'Dotonbori, Chuo-ku, Osaka', desc: '돼지고기(부타타마)·가쓰오부시 제외 주문 가능! 미슐랭 빕구르망 오코노미야키' },
+        { id: 'g6', name: '야키니쿠 리키마루 우메다점', city: '오사카', category: '야키니쿠', address: 'Umeda, Kita-ku, Osaka', desc: '우메다에서 즐기는 숯불 와규 야키니쿠' },
+        { id: 'g7', name: '동양정(Toyotei) 한큐삼번가점', city: '오사카', category: '양식/함박', address: 'Hankyu Sanbangai, Umeda, Osaka', desc: '100년 전통 알루미늄 호일 함박스테이크와 통토마토 샐러드' },
+        { id: 'g8', name: '히사고(Hisago) 오야코동', city: '교토', category: '덮밥/일식', address: 'Higashiyama-ku, Kyoto', desc: '산넨자카·기온 인근 부드러운 달걀과 닭고기가 일품인 교토 오야코동 노포' },
+        { id: 'g9', name: '스키야키 키무라(Sukiyaki Kimura)', city: '교토', category: '스키야키/전골', address: 'Teramachi, Nakagyo-ku, Kyoto', desc: '합리적인 가격으로 즐기는 교토 전통 와규 스키야키' }
+      ]
+    };
+
+    const DIRECTORY_META_CONFIG = {
+      desserts: {
+        title: '간사이 디저트 도감',
+        subtitle: '보유하신 kansai_120_desserts_mymaps.csv 등 3개 파일을 한 번에 올리면 120곳이 자동 분류됩니다.',
+        hint: 'CSV 열(Name, Category, City, Address, Description 등)을 자동 인식하며 구글 지도·My Maps와 바로 연동됩니다.'
+      },
+      cafes: {
+        title: '간사이 카페 도감',
+        subtitle: '보유하신 kansai_80_cafes_mymaps.csv 등 3개 파일을 한 번에 올리면 80곳이 자동 분류됩니다.',
+        hint: 'CSV 열(Name, Category, City, Address, Description 등)을 자동 인식하며 구글 지도·My Maps와 바로 연동됩니다.'
+      },
+      gourmet: {
+        title: '간사이 맛집 도감',
+        subtitle: '보유하신 kansai_90_gourmet_mymaps.csv 등 3개 파일을 한 번에 올리면 90곳이 자동 분류됩니다.',
+        hint: 'CSV 열(Name, Category, City, Address, Description 등)을 자동 인식하며 구글 지도·My Maps와 바로 연동됩니다.'
+      }
+    };
+
+    // =========================================================================
+    // 4-B. 쇼핑 브랜드 매장 & 돈키호테 기본 추천 리스트
+    // =========================================================================
+    const SHOPPING_STORES_DATA = [
+      {
+        id: 'st1',
+        brand: '미즈노 (MIZUNO)',
+        category: '미즈노 · 스포츠',
+        city: '오사카',
+        name: '미즈노 오사카 차야마치 플래그십 (MIZUNO OSAKA CHAYAMACHI)',
+        address: '4-4-19 Chayamachi, Kita-ku, Osaka',
+        tip: '7층 규모 글로벌 플래그십! 1층 스포츠스타일(웨이브 라이더·프로페시 스니커즈)과 일본 한정 의류·러닝화·골프/축구 용품 집결, 면세 가능',
+        mapQuery: 'MIZUNO OSAKA CHAYAMACHI'
+      },
+      {
+        id: 'st2',
+        brand: '미즈노 (MIZUNO)',
+        category: '미즈노 · 스포츠',
+        city: '오사카',
+        name: 'ABC-MART 그랜드 스테이지 신사이바시 / 오사카점',
+        address: 'Shinsaibashisuji, Chuo-ku, Osaka',
+        tip: '미즈노 스포츠스타일(Wave Rider 10, Wave Prophecy 등) 인기 컬러 스니커즈를 한눈에 비교하기 좋은 대형 매장',
+        mapQuery: 'ABC-MART GRAND STAGE Shinsaibashi'
+      },
+      {
+        id: 'st3',
+        brand: '미즈노 (MIZUNO)',
+        category: '미즈노 · 스포츠',
+        city: '고베',
+        name: '고베 산노미야 스포츠 & 스니커즈 거리 (ABC-MART 그랜드 스테이지)',
+        address: 'Sannomiya Center Gai, Chuo-ku, Kobe',
+        tip: '산노미야 센터가이 아케이드 내 위치, 미즈노·아식스·오니츠카 타이거 스니커즈 쇼핑 추천',
+        mapQuery: 'ABC-MART GRAND STAGE Kobe Sannomiya'
+      },
+      {
+        id: 'st4',
+        brand: '꼼데가르송 (CDG)',
+        category: '꼼데가르송',
+        city: '오사카',
+        name: '꼼데가르송 오사카 플래그십 (COMME des GARÇONS OSAKA)',
+        address: '4-4-21 Minamisenba, Chuo-ku, Osaka',
+        tip: '신사이바시역 도보 2분, 2층 규모 단독 플래그십! PLAY·CDG·옴므 등 물량이 가장 많으며 인기 사이즈는 오픈 1~2시간 전 대기 추천',
+        mapQuery: 'COMME des GARCONS OSAKA Minamisenba'
+      },
+      {
+        id: 'st5',
+        brand: '꼼데가르송 (CDG)',
+        category: '꼼데가르송',
+        city: '오사카',
+        name: '한큐 우메다 본점 3층 & 한큐 멘즈 오사카 2층 꼼데가르송',
+        address: '8-7 Kakudacho, Kita-ku, Osaka',
+        tip: '우메다 숙소 도보권! 여성복은 본점 3층, 남성복은 멘즈관 2층 입점. 백화점 게스트 5% 할인 쿠폰 + 면세 혜택을 노려보세요',
+        mapQuery: 'Hankyu Umeda Main Store, Osaka'
+      },
+      {
+        id: 'st6',
+        brand: '꼼데가르송 (CDG)',
+        category: '꼼데가르송',
+        city: '오사카',
+        name: '난바 파크스 2층 꼼데가르송 PLAY BOX',
+        address: '2-10-70 Nanbanaka, Naniwa-ku, Osaka',
+        tip: '플레이(PLAY) 라인 전문 스토어로 대기 줄이 신사이바시 본점보다 비교적 수월한 편',
+        mapQuery: 'Namba Parks, Osaka'
+      },
+      {
+        id: 'st7',
+        brand: '꼼데가르송 (CDG)',
+        category: '꼼데가르송',
+        city: '교토',
+        name: '꼼데가르송 교토점 (COMME des GARÇONS Kyoto)',
+        address: '378 Kameyacho, Nakagyo-ku, Kyoto',
+        tip: '가와라마치 인근 전통 교토 감성이 녹아든 단독 매장, 교토 일정 중 들르기 좋은 스팟',
+        mapQuery: 'COMME des GARCONS Kyoto'
+      },
+      {
+        id: 'st8',
+        brand: '꼼데가르송 (CDG)',
+        category: '꼼데가르송',
+        city: '고베',
+        name: '고베 꼼데가르송 (다이마루 구거류지 38번관 2층 / 고베 한큐 1층)',
+        address: '40 Akashimachi, Chuo-ku, Kobe',
+        tip: '고베 모토마치 구거류지 감성 거리 내 입점! 산책하면서 여유롭게 둘러보기 좋아요',
+        mapQuery: 'Daimaru Kobe'
+      },
+      {
+        id: 'st9',
+        brand: '휴먼메이드 (HUMAN MADE)',
+        category: '스트릿 · 디자이너',
+        city: '교토',
+        name: '휴먼메이드 1928 교토 (HUMAN MADE 1928)',
+        address: '56 Benkeiishicho, Nakagyo-ku, Kyoto',
+        tip: '1928년 지어진 근대 건축물 내부에 위치한 교토 대표 핫플! 교토 한정 티셔츠·하트 로고 굿즈 인기',
+        mapQuery: 'HUMAN MADE 1928 Kyoto'
+      },
+      {
+        id: 'st10',
+        brand: '휴먼메이드 (HUMAN MADE)',
+        category: '스트릿 · 디자이너',
+        city: '오사카',
+        name: '휴먼메이드 오사카 (HUMAN MADE OFFLINE STORE OSAKA)',
+        address: '1-16-11 Minamihorie, Nishi-ku, Osaka',
+        tip: '오렌지 스트리트(미나미호리에) 대표 스트릿 매장, 주말 신상품 발매일엔 추첨/대기 확인 필요',
+        mapQuery: 'HUMAN MADE OSAKA Minamihorie'
+      },
+      {
+        id: 'st11',
+        brand: '오니츠카 타이거',
+        category: '미즈노 · 스포츠',
+        city: '오사카',
+        name: '오니츠카 타이거 신사이바시 / 한큐 우메다점',
+        address: 'Shinsaibashisuji, Chuo-ku, Osaka',
+        tip: '멕시코 66(Mexico 66)·덴티그레 등 일본 정품 커플 슈즈 쇼핑 1순위, 5,000엔 이상 면세',
+        mapQuery: 'Onitsuka Tiger Shinsaibashi'
+      },
+      {
+        id: 'st12',
+        brand: '스투시 (Stüssy)',
+        category: '스트릿 · 디자이너',
+        city: '오사카',
+        name: '스투시 오사카 미나미 챕터 / 교토 챕터',
+        address: 'Minamihorie, Nishi-ku, Osaka',
+        tip: '오사카/교토 챕터 한정 로고 티셔츠 및 후드 아이템 쇼핑 스팟',
+        mapQuery: 'Stussy Osaka Minami Chapter'
+      },
+      {
+        id: 'st13',
+        brand: '몽벨 (mont-bell)',
+        category: '아웃도어 · 가방',
+        city: '오사카',
+        name: '몽벨 우메다 (ALBi/그랑프론트 인근) & 난바시티점',
+        address: 'Umeda, Kita-ku, Osaka',
+        tip: '수페리어 다운 경량패딩·바람막이·접이식 초경량 우산이 한국 가격 대비 30~40% 저렴!',
+        mapQuery: 'mont-bell Umeda Osaka'
+      },
+      {
+        id: 'st14',
+        brand: '포터 (PORTER)',
+        category: '아웃도어 · 가방',
+        city: '오사카',
+        name: '포터(요시다 가방) 그랑프론트 오사카점',
+        address: '4-20 Ofukacho, Kita-ku, Osaka',
+        tip: 'JR 오사카역 직결 그랑프론트 오사카 남관 위치, 탱커 시리즈·지갑·크로스백 선물 추천',
+        mapQuery: 'PORTER OSAKA Grand Front Osaka'
+      },
+      {
+        id: 'st15',
+        brand: '빔즈 (BEAMS)',
+        category: '편집샵 · 잡화',
+        city: '오사카',
+        name: '빔즈 우메다 (루쿠아 3층) & 빔즈 스트리트 우메다',
+        address: '3-1-3 Umeda, Kita-ku, Osaka',
+        tip: '일본 대표 아메카지·캐주얼 편집샵, 커플 룩 및 감각적인 소품 쇼핑에 제격',
+        mapQuery: 'BEAMS Umeda LUCUA Osaka'
+      },
+      {
+        id: 'st16',
+        brand: '돈키호테 (Don Quijote)',
+        category: '돈키호테 · 드럭',
+        city: '오사카',
+        name: '돈키호테 우메다 본점 (24시간 영업)',
+        address: '4-16 Komatsubaracho, Kita-ku, Osaka',
+        tip: '일 그랜드 우메다 호텔 도보권! 심야 시간대 방문 시 면세 계산대 대기가 훨씬 적어요',
+        mapQuery: 'Don Quijote Umeda Main Store, Osaka'
+      },
+      {
+        id: 'st17',
+        brand: '돈키호테 (Don Quijote)',
+        category: '돈키호테 · 드럭',
+        city: '오사카',
+        name: '돈키호테 도톤보리점 (에비스 타워 대관람차)',
+        address: '7-13 Souemoncho, Chuo-ku, Osaka',
+        tip: '도톤보리 강변 랜드마크 매장, 12/3 밤 도톤보리 일정과 연계해 방문하기 좋습니다',
+        mapQuery: 'Don Quijote Dotonbori, Osaka'
+      }
+    ];
+
+    const DEFAULT_DONKI_LIST = [
+      { id: 'dk1', category: '💊 의약품 & 파스', text: '동전파스 (로이히츠보코) & 샤론파스 (부모님/여행 피로 필수)', done: false },
+      { id: 'dk2', category: '💊 의약품 & 파스', text: '휴족시간 쿨링 시트 (USJ·교토 2만 보 걷기 후 종아리 부착용)', done: false },
+      { id: 'dk3', category: '💊 의약품 & 파스', text: '카베진 코와 알파 (위장약) & 오타이산 소화제', done: false },
+      { id: 'dk4', category: '💊 의약품 & 파스', text: '이브(EVE) 퀵 / A 두통약 & 파브론 골드A 종합감기약', done: false },
+      { id: 'dk5', category: '💊 의약품 & 파스', text: '로토 지파이 / 리세 안약 & 용각산 다이렉트 목캔디', done: false },
+      { id: 'dk6', category: '💄 뷰티 & 헤어', text: '츠바키 프리미엄 리페어 헤어팩 (금색 통) & 피노(Fino) 헤어마스크', done: false },
+      { id: 'dk7', category: '💄 뷰티 & 헤어', text: '비오레 UV 아쿠아리치 선크림 & 센카 퍼펙트휩 클렌징폼', done: false },
+      { id: 'dk8', category: '💄 뷰티 & 헤어', text: '시세이도 뷰러 (213) & 키스미 히로인 마스카라', done: false },
+      { id: 'dk9', category: '💄 뷰티 & 헤어', text: '메구리즘 증기 수면안대 (라벤더/유자향) & 니베아 복숭아 립밤', done: false },
+      { id: 'dk10', category: '🍫 간식 & 라멘', text: '오리히로 곤약젤리 파우치형 (복숭아·포도 등 — 반드시 위탁수하물!)', done: false },
+      { id: 'dk11', category: '🍫 간식 & 라멘', text: '킷캣 일본 한정판 (우지 말차·진한 말차·호지차·딸기)', done: false },
+      { id: 'dk12', category: '🍫 간식 & 라멘', text: '이치란 라멘 밀키트 (5입 박스) & 닛신 돈베이 유부우동 (해산물 성분 확인)', done: false },
+      { id: 'dk13', category: '🍫 간식 & 라멘', text: '코로로 젤리 · 우마이봉 · 포키 말차 · 자가리코 컵과자', done: false },
+      { id: 'dk14', category: '🏠 생활 & 선물꿀템', text: '산토리 가쿠빈 위스키 / 호로요이 한정판 캔 (주류 면세 한도 확인)', done: false },
+      { id: 'dk15', category: '🏠 생활 & 선물꿀템', text: '프랑프랑/산리오 캐릭터 굿즈 & 휴대용 옷 얼룩제거제', done: false }
+    ];
+
+    // =========================================================================
+    // 5. 앱 상태(State) 및 LocalStorage 관리
+    // =========================================================================
+    const STORAGE_KEY = 'kansai_couple_planner_v3';
+
+    let state = {
+      currentPage: 'itinerary',
+      selectedDay: 1,
+      itineraryFilter: 'all',
+      memos: { 1: '', 2: '', 3: '', 4: '', 5: '', 6: '' },
+      vouchers: JSON.parse(JSON.stringify(DEFAULT_VOUCHERS)),
+      voucherDayFilter: '전체',
+      checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
+      budget: JSON.parse(JSON.stringify(DEFAULT_BUDGET)),
+      exchangeRate: 900,
+      directories: JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_DATA)),
+      directoryMeta: {
+        desserts: { isCustom: false, count: DEFAULT_DIRECTORY_DATA.desserts.length },
+        cafes: { isCustom: false, count: DEFAULT_DIRECTORY_DATA.cafes.length },
+        gourmet: { isCustom: false, count: DEFAULT_DIRECTORY_DATA.gourmet.length }
+      },
+      favorites: { desserts: [], cafes: [], gourmet: [] },
+      dirFilter: { city: '전체', category: '전체', search: '', onlyFav: false },
+      shoppingSubTab: 'stores',
+      shoppingFilter: { city: '전체', brand: '전체', search: '', onlyFav: false },
+      favoriteStores: [],
+      donkiList: JSON.parse(JSON.stringify(DEFAULT_DONKI_LIST))
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('kansai_couple_planner_v2');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.selectedDay) state.selectedDay = parsed.selectedDay;
+        if (parsed.memos) state.memos = { ...state.memos, ...parsed.memos };
+        if (Array.isArray(parsed.vouchers) && parsed.vouchers.length > 0) {
+          const savedMap = new Map(parsed.vouchers.map(v => [v.id, v]));
+          const merged = DEFAULT_VOUCHERS.map(def => {
+            const saved = savedMap.get(def.id);
+            return saved ? { ...def, imageData: saved.imageData || '' } : def;
+          });
+          parsed.vouchers.forEach(v => {
+            if (!DEFAULT_VOUCHERS.some(d => d.id === v.id)) merged.push(v);
+          });
+          state.vouchers = merged;
+        }
+        if (Array.isArray(parsed.checklist)) state.checklist = parsed.checklist;
+        if (Array.isArray(parsed.budget)) state.budget = parsed.budget;
+        if (parsed.exchangeRate) state.exchangeRate = Number(parsed.exchangeRate) || 900;
+        if (parsed.directories) {
+          state.directories = {
+            desserts: Array.isArray(parsed.directories.desserts) ? parsed.directories.desserts : state.directories.desserts,
+            cafes: Array.isArray(parsed.directories.cafes) ? parsed.directories.cafes : state.directories.cafes,
+            gourmet: Array.isArray(parsed.directories.gourmet) ? parsed.directories.gourmet : state.directories.gourmet
+          };
+        }
+        if (parsed.directoryMeta) {
+          state.directoryMeta = { ...state.directoryMeta, ...parsed.directoryMeta };
+        }
+        if (parsed.favorites) {
+          state.favorites = {
+            desserts: Array.isArray(parsed.favorites.desserts) ? parsed.favorites.desserts : [],
+            cafes: Array.isArray(parsed.favorites.cafes) ? parsed.favorites.cafes : [],
+            gourmet: Array.isArray(parsed.favorites.gourmet) ? parsed.favorites.gourmet : []
+          };
+        }
+        if (Array.isArray(parsed.favoriteStores)) state.favoriteStores = parsed.favoriteStores;
+        if (Array.isArray(parsed.donkiList)) state.donkiList = parsed.donkiList;
+      } catch (e) {
+        console.warn('저장된 상태를 불러오는 중 오류가 발생했습니다:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selectedDay: state.selectedDay,
+          memos: state.memos,
+          vouchers: state.vouchers,
+          checklist: state.checklist,
+          budget: state.budget,
+          exchangeRate: state.exchangeRate,
+          directories: state.directories,
+          directoryMeta: state.directoryMeta,
+          favorites: state.favorites,
+          favoriteStores: state.favoriteStores,
+          donkiList: state.donkiList
+        }));
+      } catch (e) {
+        console.warn('상태 저장 실패:', e);
+      }
+    }
+
+    // =========================================================================
+    // 6. 공통 유틸리티 (구글맵 URL, 링크 공유, 클립보드, 토스트, 확인 모달)
+    // =========================================================================
+    function getPlaceMapUrl(query, directUrl) {
+      if (directUrl && /^https?:\/\//i.test(directUrl.trim())) {
+        return directUrl.trim();
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function getDayRouteMapUrl(dayObj) {
+      const origin = encodeURIComponent(dayObj.routeOrigin);
+      const destination = encodeURIComponent(dayObj.routeDestination);
+      const waypoints = (dayObj.routeWaypoints || []).map(w => encodeURIComponent(w)).join('|');
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&travelmode=transit`;
+      if (waypoints) url += `&waypoints=${waypoints}`;
+      return url;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg || '클립보드에 복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+    }
+
+    function shareAppUrl() {
+      const url = window.location.href;
+      if (url.startsWith('http')) {
+        copyTextToClipboard(url, '배포 페이지 주소가 복사되었습니다! 카카오톡에 붙여넣어 공유하세요.');
+      } else {
+        copyTextToClipboard('간사이 5박 6일 커플 여행 플래너 (11.30~12.05)', 'GitHub/Vercel에 배포한 뒤 누르면 라이브 주소가 복사됩니다!');
+      }
+    }
+
+    let pendingConfirmAction = null;
+    function openConfirmModal(message, onConfirm) {
+      document.getElementById('confirm-modal-msg').textContent = message;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirm-modal-ok').addEventListener('click', () => {
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      closeConfirmModal();
+    });
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 7. 페이지 네비게이션 (8개 탭 전환)
+    // =========================================================================
+    function isDirectoryPage(page) {
+      return page === 'desserts' || page === 'cafes' || page === 'gourmet';
+    }
+
+    function switchPage(page, highlightVoucherId) {
+      state.currentPage = page;
+
+      document.getElementById('page-itinerary').classList.toggle('hidden', page !== 'itinerary');
+      document.getElementById('page-vouchers').classList.toggle('hidden', page !== 'vouchers');
+      document.getElementById('page-checklist').classList.toggle('hidden', page !== 'checklist');
+      document.getElementById('page-budget').classList.toggle('hidden', page !== 'budget');
+      document.getElementById('page-directory').classList.toggle('hidden', !isDirectoryPage(page));
+      document.getElementById('page-shopping').classList.toggle('hidden', page !== 'shopping');
+
+      const allPages = ['itinerary', 'vouchers', 'checklist', 'budget', 'desserts', 'cafes', 'gourmet', 'shopping'];
+      allPages.forEach(p => {
+        const deskBtn = document.getElementById(`desk-nav-${p}`);
+        const mobBtn = document.getElementById(`mob-nav-${p}`);
+        const active = p === page;
+        if (deskBtn) {
+          deskBtn.className = active
+            ? 'nav-btn px-2.5 py-2 rounded-lg text-xs font-bold bg-white text-indigo-600 shadow-xs transition-all flex items-center gap-1'
+            : 'nav-btn px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1';
+        }
+        if (mobBtn) {
+          mobBtn.className = active
+            ? 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg bg-indigo-50 text-indigo-600 transition-colors'
+            : 'mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-colors';
+        }
+      });
+
+      if (page === 'itinerary') renderItineraryPage();
+      if (page === 'vouchers') renderVouchersPage(highlightVoucherId);
+      if (page === 'checklist') renderChecklistPage();
+      if (page === 'budget') renderBudgetPage();
+      if (isDirectoryPage(page)) {
+        state.dirFilter = { city: '전체', category: '전체', search: '', onlyFav: false };
+        const searchEl = document.getElementById('dir-search-input');
+        if (searchEl) searchEl.value = '';
+        renderDirectoryPage();
+      }
+      if (page === 'shopping') renderShoppingPage();
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. 여행계획 (ITINERARY) 렌더링 & 인터랙션
+    // =========================================================================
+    function selectDay(dayNum) {
+      state.selectedDay = dayNum;
+      saveState();
+      renderItineraryPage();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setItineraryFilter(filter) {
+      state.itineraryFilter = filter;
+      renderItineraryPage();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openLinkedVoucher(voucherId) {
+      state.voucherDayFilter = '전체';
+      switchPage('vouchers', voucherId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderItineraryPage() {
+      const dayTabsEl = document.getElementById('day-tabs');
+      dayTabsEl.innerHTML = ITINERARY_DATA.map(d => {
+        const active = d.day === state.selectedDay;
+        return `
+          <button type="button" onclick="selectDay(${d.day})" class="shrink-0 px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+          }">
+            <div class="text-[11px] font-semibold ${active ? 'text-indigo-100' : 'text-slate-400'}">Day ${d.day} · ${escapeHtml(d.shortDate)}</div>
+            <div class="text-xs sm:text-sm font-bold mt-0.5">${escapeHtml(d.city)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const dayObj = ITINERARY_DATA.find(d => d.day === state.selectedDay) || ITINERARY_DATA[0];
+      const dayRouteUrl = getDayRouteMapUrl(dayObj);
+
+      // Day 2일 때만 고베 스마 씨월드 공식 공연 시간표 카드 노출
+      const seaworldCard = document.getElementById('seaworld-schedule-card');
+      if (seaworldCard) {
+        seaworldCard.classList.toggle('hidden', dayObj.day !== 2);
+      }
+
+      document.getElementById('day-header-card').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">Day ${dayObj.day} · ${escapeHtml(dayObj.date)}</span>
+              <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                <i data-lucide="hotel" class="w-3.5 h-3.5 text-rose-500"></i> ${escapeHtml(dayObj.hotel)}
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5">${escapeHtml(dayObj.title)}</h2>
+            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+              <i data-lucide="train-front" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i>
+              <span>${escapeHtml(dayObj.transitSummary)}</span>
+            </p>
+          </div>
+          <a href="${dayRouteUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs shrink-0 transition-colors">
+            <i data-lucide="map-pinned" class="w-4 h-4"></i>
+            Day ${dayObj.day} 전체 동선 구글맵
+          </a>
+        </div>
+      `;
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === state.itineraryFilter;
+        btn.className = active
+          ? 'filter-chip px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition-all'
+          : 'filter-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition-all';
+      });
+
+      const filteredItems = dayObj.items.filter(item => {
+        if (state.itineraryFilter === 'food') return item.category === 'food';
+        if (state.itineraryFilter === 'booked') return Boolean(item.booked);
+        return true;
+      });
+
+      const timelineEl = document.getElementById('timeline-container');
+      if (filteredItems.length === 0) {
+        timelineEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+            선택한 조건에 해당하는 일정이 없습니다. '전체 일정'을 눌러보세요.
+          </div>
+        `;
+      } else {
+        timelineEl.innerHTML = filteredItems.map(item => {
+          const mapUrl = getPlaceMapUrl(item.mapQuery);
+          const isFood = item.category === 'food';
+          const isBooked = Boolean(item.booked);
+          return `
+            <div class="bg-white rounded-2xl border ${isBooked ? 'border-indigo-200 ring-1 ring-indigo-100' : 'border-slate-200'} p-4 sm:p-5 shadow-xs hover:shadow-sm transition-shadow">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="px-2.5 py-1.5 rounded-xl ${isFood ? 'bg-rose-50 text-rose-600' : 'bg-indigo-50 text-indigo-700'} font-extrabold text-xs sm:text-sm shrink-0 text-center min-w-[60px]">
+                    ${escapeHtml(item.time)}
+                  </div>
+                  <div
